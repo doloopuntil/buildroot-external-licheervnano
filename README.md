@@ -31,10 +31,27 @@ The variant is selected at boot via U-Boot's extlinux menu (default: W).
 
 | Component | Version | Patches |
 |-----------|---------|---------|
-| Linux     | 6.18.29 | 24 patches (DTS, audio, Ethernet, USB, WiFi, TPU, thermal, RTC, watchdog, pinmux, dwc2 fixes, RTC warm-reset restart) |
+| Linux     | 6.18.29 (patches also apply to 6.18.65) | 24 patches (DTS, audio, Ethernet, USB, WiFi, TPU, thermal, RTC, watchdog, pinmux, dwc2 fixes, RTC warm-reset restart) |
 | U-Boot    | 2025.10 | 4 patches (load addresses, eFuse MAC, sysreset) |
 | OpenSBI   | 1.8.1   | 2 patches (CV1800B sysreset driver, RTC warm reset) |
 | FSBL (BL2)| d4003f1 | 5 patches (mainline toolchain compatibility) |
+
+## Changes in this fork
+
+This is a fork of [lone0/buildroot-external-licheervnano](https://github.com/lone0/buildroot-external-licheervnano),
+used by [H-NanoKVM](https://github.com/doloopuntil/H-NanoKVM). Compared with upstream:
+
+- **Linux 6.18.65.** The patch series applies to both 6.18.29 and 6.18.65.
+  Stable 6.18.65 already sets `sophgo,cv1800b-axi-dma` on the `dmac` node in
+  `cv180x.dtsi`, so `0008` only adds the audio nodes and `0010` sets the
+  compatible on `&dmac` in the four board DTS files. `0011` uses two lines of
+  context around the dw-axi-dmac clock hunk, so Buildroot's patch run (no fuzz)
+  accepts it on both versions.
+- **dwc2 USB gadget** (`0024`, `0025`). The gadget reads `DTXFSTS` by endpoint
+  index, and the controller uses DMA on the CV18xx.
+- **Restart through the RTC warm reset** (Linux `0026`, OpenSBI `0002`). A reboot
+  asks the RTC state machine for a warm reset, so the RTC records a restart
+  instead of a watchdog reset and userspace can tell a reboot from a hang.
 
 ## Prerequisites
 
