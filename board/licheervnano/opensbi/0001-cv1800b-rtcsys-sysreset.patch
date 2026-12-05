@@ -22,8 +22,24 @@ FW_FDT_PATH. Узел добавляется отдельным патчем в 
 - platform/generic/configs/defconfig включение CONFIG_FDT_RESET_CV1800B=y
 
 diff -urN a/lib/utils/reset/fdt_reset_cv1800b.c b/lib/utils/reset/fdt_reset_cv1800b.c
---- a/lib/utils/reset/fdt_reset_cv1800b.c	1970-01-01 03:00:00.000000000 +0300
-+++ b/lib/utils/reset/fdt_reset_cv1800b.c	2026-07-03 20:02:36.252396492 +0300
+diff --git a/lib/utils/reset/Kconfig b/lib/utils/reset/Kconfig
+--- a/lib/utils/reset/Kconfig
++++ b/lib/utils/reset/Kconfig
+@@ -14,6 +14,10 @@ config FDT_RESET_ATCWDT200
+ 	depends on FDT_HSM_ANDES_ATCSMU
+ 	default n
+ 
++config FDT_RESET_CV1800B
++	bool "Sophgo CV1800B/SG2002 RTCSYS reset driver"
++	default n
++
+ config FDT_RESET_GPIO
+ 	bool "GPIO FDT reset driver"
+ 	depends on FDT_GPIO
+diff --git a/lib/utils/reset/fdt_reset_cv1800b.c b/lib/utils/reset/fdt_reset_cv1800b.c
+new file mode 100644
+--- /dev/null
++++ b/lib/utils/reset/fdt_reset_cv1800b.c
 @@ -0,0 +1,105 @@
 +/*
 + * SPDX-License-Identifier: BSD-2-Clause
@@ -130,38 +146,24 @@ diff -urN a/lib/utils/reset/fdt_reset_cv1800b.c b/lib/utils/reset/fdt_reset_cv18
 +	.match_table = cv1800b_reset_match,
 +	.init = cv1800b_reset_init,
 +};
-diff -urN a/lib/utils/reset/Kconfig b/lib/utils/reset/Kconfig
---- a/lib/utils/reset/Kconfig	2026-07-03 20:03:01.391537925 +0300
-+++ b/lib/utils/reset/Kconfig	2026-07-03 20:02:36.240396902 +0300
-@@ -14,6 +14,10 @@
- 	depends on SYS_ATCSMU
- 	default n
- 
-+config FDT_RESET_CV1800B
-+	bool "Sophgo CV1800B/SG2002 RTCSYS reset driver"
-+	default n
-+
- config FDT_RESET_GPIO
- 	bool "GPIO FDT reset driver"
- 	depends on FDT_GPIO
-diff -urN a/lib/utils/reset/objects.mk b/lib/utils/reset/objects.mk
---- a/lib/utils/reset/objects.mk	2026-07-03 20:03:01.387538061 +0300
-+++ b/lib/utils/reset/objects.mk	2026-07-03 20:02:36.240396902 +0300
-@@ -29,3 +29,6 @@
+diff --git a/lib/utils/reset/objects.mk b/lib/utils/reset/objects.mk
+--- a/lib/utils/reset/objects.mk
++++ b/lib/utils/reset/objects.mk
+@@ -35,3 +35,6 @@ libsbiutils-objs-$(CONFIG_FDT_RESET_SYSCON) += reset/fdt_reset_syscon.o
  
  carray-fdt_early_drivers-$(CONFIG_FDT_RESET_RPMI) += fdt_reset_rpmi
  libsbiutils-objs-$(CONFIG_FDT_RESET_RPMI) += reset/fdt_reset_rpmi.o
 +
 +carray-fdt_early_drivers-$(CONFIG_FDT_RESET_CV1800B) += fdt_reset_cv1800b
 +libsbiutils-objs-$(CONFIG_FDT_RESET_CV1800B) += reset/fdt_reset_cv1800b.o
-diff -urN a/platform/generic/configs/defconfig b/platform/generic/configs/defconfig
---- a/platform/generic/configs/defconfig	2026-07-03 20:03:01.395537789 +0300
-+++ b/platform/generic/configs/defconfig	2026-07-03 20:02:36.248396628 +0300
-@@ -42,6 +42,7 @@
+diff --git a/platform/generic/configs/defconfig b/platform/generic/configs/defconfig
+--- a/platform/generic/configs/defconfig
++++ b/platform/generic/configs/defconfig
+@@ -48,6 +48,7 @@ CONFIG_FDT_REGMAP=y
  CONFIG_FDT_REGMAP_SYSCON=y
  CONFIG_FDT_RESET=y
  CONFIG_FDT_RESET_ATCWDT200=y
 +CONFIG_FDT_RESET_CV1800B=y
  CONFIG_FDT_RESET_GPIO=y
+ CONFIG_FDT_RESET_LITEX=y
  CONFIG_FDT_RESET_HTIF=y
- CONFIG_FDT_RESET_RPMI=y

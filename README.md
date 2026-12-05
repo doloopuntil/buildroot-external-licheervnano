@@ -33,7 +33,7 @@ The variant is selected at boot via U-Boot's extlinux menu (default: W).
 |-----------|---------|---------|
 | Linux     | 6.18.29 (patches also apply to 6.18.65) | 24 patches (DTS, audio, Ethernet, USB, WiFi, TPU, thermal, RTC, watchdog, pinmux, dwc2 fixes, RTC warm-reset restart) |
 | U-Boot    | 2025.10 | 4 patches (load addresses, eFuse MAC, sysreset) |
-| OpenSBI   | 1.8.1   | 2 patches (CV1800B sysreset driver, RTC warm reset) |
+| OpenSBI   | 1.9     | 2 patches (CV1800B sysreset driver, RTC warm reset) |
 | FSBL (BL2)| d4003f1 | 5 patches (mainline toolchain compatibility) |
 
 ## Changes in this fork
